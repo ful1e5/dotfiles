@@ -77,6 +77,9 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
   end,
 })
 
+-- NvimTree toggle (always active, not tied to lazy plugin load)
+map('n', '<C-b>', '<cmd>NvimTreeToggle<CR>', { desc = 'Toggle NvimTree' })
+
 -- toggleterm.nvim Keybind (ONLY IN NEOVIDE)
 if vim.g.neovide then
   map('n', '<C-~>', [[<Cmd>ToggleTerm direction=horizontal<CR>]])

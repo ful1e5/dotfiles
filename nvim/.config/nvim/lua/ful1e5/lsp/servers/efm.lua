@@ -51,9 +51,9 @@ local isort = {
 -- }
 
 local prettier = {
-  formatCommand = "prettier --stdin --stdin-filepath '${INPUT}' "
-    .. '${--range-start=charStart} ${--range-end=charEnd} '
-    .. '${--tab-width:tabSize} ${--use-tabs:!insertSpaces}',
+  formatCommand = "npx prettier --stdin-filepath '${INPUT}'"
+    .. "${--range-start:charStart} ${--range-end:charEnd}"
+    .. "${--tab-width:tabSize} ${--use-tabs:!insertSpaces}",
   formatStdin = true,
   rootMarkers = {
     '.prettierrc',
@@ -65,6 +65,10 @@ local prettier = {
     '.prettierrc.mjs',
     '.prettierrc.cjs',
     '.prettierrc.toml',
+    'prettier.config.js',
+    'prettier.config.mjs',
+    'prettier.config.cjs',
+    'package.json',
   },
 }
 
@@ -102,7 +106,7 @@ local languages = {
   css = { prettier },
   markdown = { prettier },
   sh = { shfmt, shellcheck },
-  -- svg = { xmllint },
+  svg = { xmllint },
   xml = { xmllint },
 }
 
@@ -125,7 +129,7 @@ efm.setup = function()
     on_attach = function(client, bufnr)
       if client.supports_method('textDocument/formatting') then
         vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-        vim.api.nvim_create_autocmd('BufWritePre', {
+        vim.api.nvim_create_autocmd('BufWritePost', {
           group = augroup,
           buffer = bufnr,
           callback = function()
