@@ -132,6 +132,9 @@ return {
     lazy = true,
     cmd = { "G", "Git", "Gdiffsplit", "Gread", "Gwrite" },
     event = "BufReadPost",
+    keys = {
+      { "<space>gs", "<cmd>G<CR>", mode = "n", desc = "Git status" },
+    },
     config = function()
       pcall(require, "ful1e5.configs.fugitive")
     end

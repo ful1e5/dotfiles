@@ -7,7 +7,7 @@ map('n', '<space>gh', ':diffget //2<CR>')
 map('n', '<space>gl', ':diffget //3<CR>')
 
 -- push & pull
-map('n', '<space>gs', ':Git<CR>')
+map('n', '<space>gs', ':G<CR>')
 map('n', '<space>gp', ':G push<CR>')
 map('n', '<space>gl', ':G pull<CR>')
 

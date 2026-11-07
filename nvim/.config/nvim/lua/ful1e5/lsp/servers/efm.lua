@@ -51,7 +51,9 @@ local isort = {
 -- }
 
 local prettier = {
-  formatCommand = "npx prettier --stdin-filepath '${INPUT}'"
+  -- Use the prettier binary directly (not npx) so each format call skips
+  -- npx resolver/startup overhead and runs faster.
+  formatCommand = "prettier --stdin-filepath '${INPUT}'"
     .. "${--range-start:charStart} ${--range-end:charEnd}"
     .. "${--tab-width:tabSize} ${--use-tabs:!insertSpaces}",
   formatStdin = true,

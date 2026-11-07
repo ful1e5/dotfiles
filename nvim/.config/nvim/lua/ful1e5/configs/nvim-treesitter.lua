@@ -29,31 +29,9 @@ function M.setup()
   end
 
 
-  vim.keymap.set("n", "<leader>ff", function()
-    -- Check if any active LSP server attached to the buffer supports formatting
-    local clients = vim.lsp.get_clients({ bufnr = 0 })
-    local lsp_can_format = false
-
-    for _, client in ipairs(clients) do
-      if client.supports_method("textDocument/formatting") then
-        lsp_can_format = true
-        break
-      end
-    end
-
-    if lsp_can_format then
-      -- Run complete standard formatting using the LSP engine
-      vim.lsp.buf.format({ async = true })
-      vim.notify("Formatted document with LSP", vim.log.levels.INFO)
-    else
-      -- Fallback: Use Tree-sitter's AST grammar to re-indent the entire file range
-      -- This evaluates identical code to executing gg=G without moving your cursor position
-      local view = vim.fn.winsaveview()
-      vim.cmd("normal! gg=G")
-      if view then vim.fn.winrestview(view) end
-      vim.notify("Re-indented document with Tree-sitter", vim.log.levels.INFO)
-    end
-  end, { desc = "Format Document (LSP / Tree-sitter Fallback)" })
+  vim.keymap.set("n", "<space>ff", function()
+    pcall(require("ful1e5.formatter").format)
+  end, { desc = "Format Document (Prettier / Tree-sitter)" })
 end
 
 return M

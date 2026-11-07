@@ -30,6 +30,9 @@ fish_add_path $HOME/.cargo/bin                # Rust Cargo
 # Disable fish's default greeting message
 set fish_greeting
 
+# Start in home when launched at the filesystem root (desktop shortcuts inherit cwd=/)
+status is-interactive; and test "$PWD" = /; and cd ~
+
 # Enable Vi mode keybindings
 fish_vi_key_bindings
 

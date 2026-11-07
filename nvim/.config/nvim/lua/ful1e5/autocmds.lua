@@ -22,7 +22,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     bufmap('n', 'K', vim.lsp.buf.hover)
     bufmap('n', '<F2>', vim.lsp.buf.rename)
     bufmap('n', '<space>ca', vim.lsp.buf.code_action)
-    bufmap('n', '<space>ff', vim.lsp.buf.format)
+    bufmap('n', '<space>ff', function()
+      pcall(require('ful1e5.formatter').format)
+    end)
 
     local float_opts = { float = { border = 'rounded' } }
 
