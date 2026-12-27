@@ -8,7 +8,7 @@ function M.setup()
     -- which parsers you want it to manage and install.
     ts.setup({
       -- Specify parsers to install
-      install = { "lua", "vim", "vimdoc", "query", "javascript", "typescript", "html" },
+      install = { "lua", "vim", "vimdoc", "query", "javascript", "typescript", "html", "markdown", "markdown_inline" },
     })
   else
     vim.notify('Failed to load rewritten nvim-treesitter: ' .. tostring(ts), vim.log.levels.WARN)

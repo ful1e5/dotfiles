@@ -162,6 +162,15 @@ return {
       end)
     end,
   },
+  {
+    -- Renders images inline (Kitty graphics protocol) and inside Markdown files
+    "3rd/image.nvim",
+    lazy = false, -- must be loaded before the first buffer so `nvim foo.png` works
+    build = false, -- we use the magick_cli processor, no Lua rock to build
+    config = function()
+      pcall(require, "ful1e5.configs.image")
+    end,
+  },
   { "j-hui/fidget.nvim",                   lazy = true, event = "LspAttach" },
   { "nvim-lualine/lualine.nvim",           lazy = true, event = "VeryLazy" },
   { "akinsho/toggleterm.nvim",             lazy = true, event = "VeryLazy" },
